@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Para Stacy">
+
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDE4MCAxODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHJ4PSI0MCIgZmlsbD0icXVhZC1ncmFkaWVudCIgc3R5bGU9ImZpbGw6dXJsKCNncmFkKSIvPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiB4MT0iMCIgeTE9IjAiIHgyPSIxODAiIHkyPSIxODAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI0ZGNjlCNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRjE0OTMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxwYXRoIGQ9Ik05MCAxNDVzLTYwLTM3LjY1NS02MC03NC41YzAtMjAuNDM1IDE2LjU2NS0zNyAzNy0zNyAxMi4xMTkgMCAyMi44NyA1LjgzNiAzMCAxNC44MTkgNy4xMy04Ljk4MyAxNy44ODEtMTQuODE5IDMwLTE0LjgxOSAyMC40MzUgMCAzNyAxNi41NjUgMzcgMzcgMCAzNi44NDUtNjAgNzQuNS02MCA3NC41eiIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjI1KSIvPgogIDx0ZXh0IHg9IjkwIiB5PSI5NSIgZm9udC1mYW1pbHk9IidHcmVhdCBWaWJlcycsIGN1cnNpdmUiIGZvbnQtc2l6ZT0iODAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiBzdHlsZT0iZmlsdGVyOmRyb3Atc2hhZG93KDAgNHB4IDRweCByZ2JhKDAsMCwwLDAuMikpIj5TPC90ZXh0Pgo8L3N2Zz4=">
+
+<title>Nuestro Universo 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary: #ff69b4;
+    --glass: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.18);
+    --safe-top: env(safe-area-inset-top);
+    --safe-bottom: env(safe-area-inset-bottom);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    width: 100vw;
+    background: #050005;
+    color: #fff;
+    overflow: hidden;
+    position: relative;
+}
+
+#canvas-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #1a001f 0%, #000 100%);
+    z-index: 0;
+}
+
+section {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: calc(40px + var(--safe-top)) 25px calc(20px + var(--safe-bottom));
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+}
+
+.hidden { opacity: 0; pointer-events: none; transform: scale(1.05) translateY(30px); filter: blur(15px); }
+
+h1 {
+    font-family: 'Great Vibes';
+    font-size: clamp(3.8rem, 13vw, 6rem);
+    background: linear-gradient(to bottom, #fff, #ff69b4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.4));
+    margin-bottom: 5px;
+}
+
+h2 { font-weight: 300; letter-spacing: 2px; font-size: 0.85rem; text-transform: uppercase; opacity: 0.7; margin-bottom: 35px; }
+
+.card {
+    background: var(--glass);
+    backdrop-filter: blur(30px) saturate(190%);
+    -webkit-backdrop-filter: blur(30px) saturate(190%);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    width: 100%;
+    max-width: 380px;
+    max-height: 50vh;
+    padding: 35px;
+    overflow-y: auto;
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7);
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+    color: white;
+    padding: 20px 30px;
+    border-radius: 24px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    width: 90%;
+    max-width: 320px;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn:active { transform: scale(0.9); background: rgba(255, 105, 180, 0.4); border-color: #ff69b4; }
+
+.btn-main { background: linear-gradient(135deg, #ff69b4, #ff1493); border: none; font-weight: 600; box-shadow: 0 15px 30px rgba(255, 105, 180, 0.4); }
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    width: 100%;
+    max-width: 360px;
+}
+
+.menu-grid .btn { width: 100%; margin: 0; padding: 25px 10px; font-size: 0.9rem; border-radius: 28px; }
+
+.typing { line-height: 1.9; font-size: 1.05rem; color: rgba(255,255,255,0.95); text-align: left; }
+
+.petal {
+    position: fixed;
+    z-index: 1;
+    pointer-events: none;
+    background: #ffb7c5;
+    border-radius: 150% 0 150% 0;
+    opacity: 0.6;
+    animation: drift linear infinite;
+}
+
+@keyframes drift {
+    0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(110vh) rotate(720deg) translateX(120px); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="canvas-bg"></canvas>
+<div id="petals-container"></div>
+
+<audio id="music" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5a3d4c7f7c.mp3">
+</audio>
+
+<section id="intro">
+    <div>
+        <h2 style="margin-bottom: 0;">Un regalo para</h2>
+        <h1>Stacy</h1>
+        <h2 style="font-size: 1.1rem; text-transform: none; opacity: 1;">Carolina Uceda Reyes</h2>
+    </div>
+    <button class="btn btn-main" onclick="startApp()">Abrir mi corazón ✨</button>
+</section>
+
+<section id="menu" class="hidden">
+    <h2>¿Por dónde empezamos?</h2>
+    <div class="menu-grid">
+        <button class="btn" onclick="ir('corazon','t1')">💖 Alma</button>
+        <button class="btn" onclick="ir('emociones')">✨ Sentir</button>
+        <button class="btn" onclick="ir('tiempo')">⏳ Vida</button>
+        <button class="btn" onclick="ir('propuesta','t8')">💍 Sueño</button>
+        <button class="btn" style="grid-column: span 2; background: rgba(255,105,180,0.15);" onclick="ir('final','t9')">🌹 Para Siempre</button>
+    </div>
+</section>
+
+<section id="emociones" class="hidden">
+    <h2>Dime cómo estás...</h2>
+    <div class="menu-grid">
+        <button class="btn" onclick="escribir('t_emocion',textos.t2)">😢 Triste</button>
+        <button class="btn" onclick="escribir('t_emocion',textos.t3)">😡 Enojada</button>
+        <button class="btn" style="grid-column: span 2;" onclick="escribir('t_emocion',textos.t4)">😊 Feliz</button>
+    </div>
+    <div class="card typing" id="t_emocion">Estoy aquí para ti...</div>
+    <button class="btn" onclick="volver()">← Menú</button>
+</section>
+
+<section id="tiempo" class="hidden">
+    <h2>Nuestro Camino</h2>
+    <div class="menu-grid">
+        <button class="btn" onclick="escribir('t_tiempo',textos.t5)">✨ Inicio</button>
+        <button class="btn" onclick="escribir('t_tiempo',textos.t6)">📍 Hoy</button>
+    </div>
+    <button class="btn" onclick="escribir('t_tiempo',textos.t7)">🚀 El Mañana</button>
+    <div class="card typing" id="t_tiempo">Cada instante es oro...</div>
+    <button class="btn" onclick="volver()">← Menú</button>
+</section>
+
+<section id="corazon" class="hidden">
+    <div class="card typing" id="t1"></div>
+    <button class="btn" onclick="volver()">← Volver</button>
+</section>
+
+<section id="propuesta" class="hidden">
+    <div class="card typing" id="t8"></div>
+    <button class="btn" onclick="volver()">← Volver</button>
+</section>
+
+<section id="final" class="hidden">
+    <div class="card typing" id="t9"></div>
+    <button class="btn btn-main" onclick="ir('secreto','t10')">Lo que guardo para ti</button>
+    <button class="btn" onclick="inicio()">Reiniciar</button>
+</section>
+
+<section id="secreto" class="hidden">
+    <div class="card typing" id="t10"></div>
+    <button class="btn btn-main" onclick="inicio()">Te amo infinito</button>
+</section>
+
+<script>
+const textos={
+t1:`Te amo, pero no solo como dicen las palabras... te amo de la cabeza a los pies, desde tu hermosura hasta tu esencia pura. Eres la mujer que quise, quiero y querré para toda mi vida. Desde aquel 3 de enero de 2026, he intentado ser la persona que mereces. Perdóname por mis errores, jamás dañarte sería mi intención. Amarte es el único ciclo del que jamás me aburriré.`,
+t2:`Mi amor, recuerda lo increíblemente fuerte y hermosa que eres. Eres mi mayor orgullo. Me duele verte así porque solo deseo que brilles. Aquí estoy, firme a tu lado, para sostener tu mano. Tienes un corazón de oro y pronto esa sonrisa que tanto amo volverá a iluminarlo todo.`,
+t3:`Mi amor, entiendo perfectamente que estés molesta conmigo y acepto que me equivoqué, porque lo último que quiero en este mundo es ser la razón de tu tristeza o de tu rabia. Eres lo más importante que tengo y me duele sentir esta distancia entre nosotros, pero quiero que sepas que estoy aquí para escucharte y aprender. Eres mi prioridad absoluta.`,
+t4:`¡Verte feliz es mi parte favorita del día! Tu sonrisa hace que todo cobre sentido y se llene de colores mágicos. Te mereces esta plenitud porque brillas con luz propia. ¡Te amo muchísimo!`,
+t5:`Aquel primer instante en que te conocí fue el Big Bang de mi universo. Supe que mi vida cambiaría para siempre. Ver cómo mi corazón dio ese vuelco me confirmó que nuestra aventura sería la historia más hermosa.`,
+t6:`Vivir el presente de tu mano es el regalo más grande. Me encanta cómo nuestra complicidad supera todo lo que imaginé. Saber que hoy estamos juntos me llena de paz absoluta.`,
+t7:`El futuro me emociona porque te veo en él. Cumpliendo sueños y superando retos como el equipo perfecto que somos. Quiero descubrirlo todo a tu lado, amándote cada día más.`,
+t8:`Si algún día damos el gran paso, será mi compromiso eterno de cuidarte. Imagino una vida donde cada despertar sea contigo. Eres la única persona con la que quiero compartir el resto de mis amaneceres.`,
+t9:`Si estas palabras quedan en una pantalla, que sepas que son las más honestas de mi alma. Este espacio digital es un monumento a lo que siento por ti. Gracias por ser mi musa.`,
+t10:`Perdon amor por mis inseguridades, por mis miedos que generan problemas en nosotros, en nuestra relacion, no te he contado esa parte mía, soy un sentimental que todo me duele y todo lo pienso, lo se, suena exagerado, pero de verdad, me importas tanto que lo mas minimo me llega donde ni los dolores mas fuertes hubieran llegado nunca. A veces el miedo a perderte me nubla, pero es solo porque eres lo más valioso que tengo. Gracias por tu paciencia y por amarme con mis sombras también; te amo más de lo que puedo explicar.`
+};
+
+function escribir(id,texto){
+    let i=0; let el=document.getElementById(id); el.innerHTML="";
+    function t(){
+        if(i<texto.length){
+            el.innerHTML+=texto[i++];
+            el.scrollTop = el.scrollHeight;
+            setTimeout(t,18);
+        }
+    }t();
+}
+
+function startApp(){
+    document.getElementById('music').play();
+    ir('menu');
+    initParticles();
+    createPetals();
+}
+
+function ir(seccion,textoId){
+    document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+    document.getElementById(seccion).classList.remove('hidden');
+    if(seccion === 'emociones') document.getElementById('t_emocion').innerHTML = "Dime cómo te sientes...";
+    if(seccion === 'tiempo') document.getElementById('t_tiempo').innerHTML = "Nuestra historia...";
+    if(textoId) escribir(textoId,textos[textoId]);
+}
+
+function volver(){ir('menu');}
+function inicio(){ir('intro');}
+
+function initParticles() {
+    const canvas = document.getElementById('canvas-bg');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize);
+    resize();
+    class Particle {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 1.8;
+            this.speedX = Math.random() * 0.4 - 0.2;
+            this.speedY = Math.random() * 0.4 - 0.2;
+            this.alpha = Math.random();
+        }
+        update() {
+            this.x += this.speedX; this.y += this.speedY;
+            if (this.x > canvas.width) this.x = 0; if (this.y > canvas.height) this.y = 0;
+        }
+        draw() {
+            ctx.fillStyle = `rgba(255, 105, 180, ${this.alpha})`;
+            ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+        }
+    }
+    for (let i = 0; i < 90; i++) particles.push(new Particle());
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(animate);
+    }
+    animate();
+}
+
+function createPetals() {
+    const container = document.getElementById('petals-container');
+    setInterval(() => {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const size = Math.random() * 14 + 10 + 'px';
+        p.style.width = size; p.style.height = size;
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = Math.random() * 4 + 7 + 's';
+        container.appendChild(p);
+        setTimeout(() => p.remove(), 11000);
+    }, 450);
+}
+</script>
+</body>
+</html>
